@@ -1,0 +1,25 @@
+{
+  "name": "vedaz-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A WhatsApp-style real-time chat app: the open-source assignment base extracted from Vedaz",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "seed": "npm run seed -w server",
+    "test": "npm test -w server",
+    "build": "npm run build -w client",
+    "typecheck": "npm run typecheck -w client",
+    "dev:memory": "concurrently -n server,client -c blue,green \"npm run dev:memory -w server\" \"npm run dev -w client\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
