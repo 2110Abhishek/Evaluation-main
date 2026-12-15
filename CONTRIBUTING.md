@@ -5,7 +5,8 @@
 
 ## Workflow
 
-1. Fork, then branch from `main`: `feature/<assignment-id>-short-name` (for example `feature/B2-message-reactions`). PR title: `[B2] Message reactions`.
+0. **Wait to be assigned.** Open an issue with the "Take an assignment" template and do not start until a maintainer comments "Assigned". Unassigned pull requests are closed.
+1. Fork (never push to `main` of this repo), then branch from `main`: `feature/<assignment-id>-short-name` (for example `feature/B2-message-reactions`). PR title: `[B2] Message reactions`.
 2. Make the change. Keep it to **one assignment per pull request**.
 3. Before you push, all of these must pass:
    ```bash
@@ -14,6 +15,7 @@
    npm run build
    ```
 4. Open a pull request using the template. Include a short screen recording or screenshots for anything visible.
+5. Send the PR title and link in the Internshala chat.
 
 ## Commits
 

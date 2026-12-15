@@ -1,11 +1,10 @@
 # Vedaz Chat: open-source assignment
 
-A small **WhatsApp-style, real-time chat app** (React + Node + Socket.IO + MongoDB). It is the chat part of the
-[Vedaz](https://vedaz.io) product, cleaned up so it stands on its own: no astrology, wallets, billing or AI, just
-people chatting.
+A small WhatsApp-style chat app that updates in real time. It is built with React, Node, Socket.IO and MongoDB.
+It is the chat part of [Vedaz](https://vedaz.io), made to work on its own: just people chatting.
 
-**The assignment:** the base app works, but it is deliberately missing the features every chat app has.
-Pick one from [docs/ASSIGNMENTS.md](docs/ASSIGNMENTS.md), implement it end to end (server, socket, UI, tests) and open a pull request.
+**Your task:** the app works, but a few common chat features are missing on purpose.
+Pick one from [docs/ASSIGNMENTS.md](docs/ASSIGNMENTS.md) and build it fully: server, live events, screen and tests.
 
 ## What already works
 
@@ -20,17 +19,17 @@ Pick one from [docs/ASSIGNMENTS.md](docs/ASSIGNMENTS.md), implement it end to en
 
 ## Run it
 
-You need **Node 20+**.
+You need **Node 20 or newer**. Then:
 
 ```bash
 npm install
 npm run dev:memory     # no database to install: an in-memory MongoDB, already seeded with demo people
 ```
 
-Open <http://localhost:5173>. You land on the **Signin / Signup** screen: create an account, or log in as `asha@example.com` and, in a private window, as `ben@example.com`
-(password for every demo account: `password123`). Chat between the two.
+Open <http://localhost:5173>. Log in as `asha@example.com` in one window and `ben@example.com` in a private window
+(the password for every demo account is `password123`), and chat between them. You can also sign up with a new account.
 
-Data from `dev:memory` is lost when you stop it. To keep your data, use a real MongoDB
+Data from `dev:memory` disappears when you stop it. To keep it, use a real MongoDB
 (`docker compose up -d`, or your own), copy `server/.env.example` to `server/.env`, and run:
 
 ```bash
@@ -62,19 +61,28 @@ client/src
   utils/         message merging, link detection, date formatting
 ```
 
-Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before you start: it explains the data flow, the socket events and the
-rules the code relies on (for example "a status never goes backwards").
+Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before you start. It explains how data flows, the socket events,
+and the rules the code depends on (for example, a message status never goes backwards).
 
 ## Hiring assignment
 
-This repo is also a hiring assignment: you get **24 hours** per assignment and the best submission gets the offer.
-Flow, scoring criteria, commit and PR rules: [docs/HIRING.md](docs/HIRING.md).
+This repo is also used to hire. Here is the short version. The full rules are in [docs/HIRING.md](docs/HIRING.md).
+
+1. Pick one assignment (level A or B) from [docs/ASSIGNMENTS.md](docs/ASSIGNMENTS.md).
+2. Open an issue with the "Take an assignment" template.
+3. **Wait.** Do not start until a maintainer comments "Assigned". Your 24 hours begin at that comment.
+4. Fork this repo and make a branch named `feature/<ID>-<short-name>`, for example `feature/B2-message-reactions`.
+5. Build it, then make sure `npm test`, `npm run typecheck` and `npm run build` all pass.
+6. Open a pull request titled `[<ID>] <Title>`, for example `[B2] Message reactions`.
+7. Send that PR title and link in our **Internshala chat**, so we can match it to you.
+
+Two rules:
+- **Never push to `main`.** Only work on your own branch and open a pull request. Maintainers do the merging.
+- **Never work on an assignment you were not given.** Pull requests for unassigned work are closed.
 
 ## Contributing
 
-1. Pick an assignment from [docs/ASSIGNMENTS.md](docs/ASSIGNMENTS.md) and comment on its issue so nobody duplicates it.
-2. Read [CONTRIBUTING.md](CONTRIBUTING.md) (branching, tests, pull-request checklist).
-3. Open a pull request. Maintainers review against the acceptance criteria of the assignment.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for branches, commits and the pull request checklist.
 
 ## Credits and licence
 

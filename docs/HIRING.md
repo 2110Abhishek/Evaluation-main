@@ -9,11 +9,14 @@ The best submission gets the job offer. Everyone gets the same rules, the same c
 | 1. Claim | Open an issue with the **Take an assignment** template: assignment ID, your approach, your GitHub, resume link. | Reply from maintainers: usually within a few hours |
 | 2. Start | The clock starts when a maintainer comments **"Assigned. Your 24 hours start now"** and adds the `claimed` label. The comment time is the official start. | Start = that comment |
 | 3. Build | Fork, branch, build, test. | 24 hours from the start |
-| 4. Submit | Open a pull request with the template, a screen recording (max 2 min) and a filled checklist. | **Start + 24 hours** |
+| 4. Submit | Open a pull request with the template, a screen recording (max 2 min) and a filled checklist. Then send the **PR title and link in the Internshala chat**. | **Start + 24 hours** |
 | 5. Review | Maintainers score the PR. | Within 3 working days |
 | 6. Interview | The top 3 to 5 scores get a 30-minute call. | After review |
 | 7. Offer | The best overall result (score and interview) gets the offer. | After interviews |
 
+- **Do not start before you are assigned.** Work done before the "Assigned" comment does not count, and a pull request from someone who was not assigned that assignment is closed without review.
+- **Never push to `main`.** Work only on your own fork, on a `feature/...` branch, and open a pull request. Only maintainers merge, and `main` is protected.
+- **Tell us on Internshala.** After you open the PR, send its exact title (for example `[B2] Message reactions`) and the link in your Internshala chat with us. A PR we cannot match to your Internshala application is not reviewed.
 - Commits **after** the deadline are ignored. The last commit time on the PR branch is checked, and a PR opened late scores 0.
 - No second chance after review. If the PR fails the automatic checks, you may fix **only the failing checks** within 1 hour of the notice.
 - Pick an assignment that fits 24 hours. **A and B** assignments are meant for this. **C and D** are very large: you may try one, but a small, finished, well-tested B beats a half-built D.
@@ -71,9 +74,13 @@ One small commit per logical step, in the form:
 ## Branch and PR naming
 
 - **Branch:** `feature/<ID>-<short-name>`, for example `feature/B2-message-reactions`
-- **PR title:** `[<ID>] <Title>`, for example `[B2] Message reactions`
+- **PR title:** `[<ID>] <Title>`, for example `[B2] Message reactions`. Post this same title in the Internshala chat.
 - **Issue title:** `[Assignment <ID>] <title> - <github-username>`
 - **Labels (maintainers set them):** `assignment`, `level:A`, `level:B`, `level:C`, `level:D`, `claimed`, `submitted`, `under-review`, `shortlisted`, `accepted`, `rejected`
+
+## For maintainers: protect `main`
+
+In GitHub: Settings → Branches → add a rule for `main`: require a pull request, require the `CI` check to pass, and block direct pushes (including force-pushes). Candidates work from forks and have no write access anyway. Add the `claimed` label only to the person who was assigned, and close any PR from someone else.
 
 ## Pull request guidelines
 
@@ -85,7 +92,7 @@ npm run build
 ```
 
 Your PR description must contain (the template has these sections):
-1. **Assignment** ID and title, `Closes #<issue>`.
+1. **Assignment** ID and title, `Closes #<issue>`, and your Internshala name.
 2. **What I changed:** server, socket, client, in a few lines.
 3. **How to test:** steps with two users, for example "log in as asha and ben in two windows...".
 4. **Recording or screenshots:** the feature working live for two users, max 2 minutes.
