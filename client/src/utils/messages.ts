@@ -32,4 +32,12 @@ export const makeMessageId = () => {
 	return timestamp + random;
 };
 
-export const previewOf = (content?: string, hasAttachments?: boolean) => content || (hasAttachments ? '📎 Attachment' : '');
+export const previewOf = (
+	content?: string,
+	hasAttachments?: boolean,
+	opts?: { deleted?: boolean; encrypted?: boolean }
+) => {
+	if (opts?.deleted) return '🚫 This message was deleted';
+	if (content) return opts?.encrypted ? '🔒 Encrypted message' : content;
+	return hasAttachments ? '📎 Attachment' : '';
+};

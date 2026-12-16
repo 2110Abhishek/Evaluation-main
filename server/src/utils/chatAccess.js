@@ -17,6 +17,16 @@ const requireChatFor = async (chatId, userId) => {
 	return chat;
 };
 
-const otherParticipant = (chat, userId) => chat.participants.find((p) => String(p) !== String(userId));
+const otherParticipant = (chat, userId) => chat.participants.find((p) => String(p._id || p) !== String(userId));
 
-module.exports = { isId, findChatFor, requireChatFor, otherParticipant };
+const otherParticipants = (chat, userId) => chat.participants.filter((p) => String(p._id || p) !== String(userId));
+
+const emitToParticipants = (chat, excludeUserId, fn) => {
+	const exclude = excludeUserId ? String(excludeUserId) : null;
+	for (const p of chat.participants) {
+		const id = String(p._id || p);
+		if (id !== exclude) fn(id);
+	}
+};
+
+module.exports = { isId, findChatFor, requireChatFor, otherParticipant, otherParticipants, emitToParticipants };

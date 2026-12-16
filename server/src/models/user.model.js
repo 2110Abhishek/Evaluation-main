@@ -8,6 +8,7 @@ const userSchema = new Schema(
 		avatarUrl: { type: String, default: '' },
 		about: { type: String, default: 'Hey there! I am using Vedaz Chat.', maxlength: 140 },
 		lastSeenAt: { type: Date, default: null },
+		publicKey: { type: String, default: '' },
 	},
 	{ timestamps: true }
 );

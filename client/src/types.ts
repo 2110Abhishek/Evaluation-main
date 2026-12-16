@@ -5,6 +5,7 @@ export interface User {
 	avatarUrl?: string;
 	about?: string;
 	lastSeenAt?: string | null;
+	publicKey?: string;
 }
 
 export type MessageStatus = 'sending' | 'failed' | 'sent' | 'delivered' | 'read';
@@ -17,6 +18,22 @@ export interface Attachment {
 	size?: number;
 }
 
+export interface MessageReaction {
+	user: string;
+	emoji: string;
+}
+
+export interface ReplyPreview {
+	_id: string;
+	sender?: string;
+	content?: string;
+	hasAttachments?: boolean;
+	deleted?: boolean;
+	encrypted?: boolean;
+	encryptionIv?: string;
+	senderPublicKey?: string;
+}
+
 export interface Message {
 	_id: string;
 	chat: string;
@@ -24,8 +41,19 @@ export interface Message {
 	sender: string;
 	content: string;
 	attachments?: Attachment[];
-	type?: 'text';
+	type?: 'text' | 'system';
 	status: MessageStatus;
+	replyTo?: ReplyPreview | null;
+	reactions?: MessageReaction[];
+	deleted?: boolean;
+	deletedForEveryoneAt?: string | null;
+	editedAt?: string | null;
+	forwarded?: boolean;
+	starred?: boolean;
+	encrypted?: boolean;
+	encryptionIv?: string;
+	senderPublicKey?: string;
+	decryptionError?: boolean;
 	createdAt: string;
 }
 
@@ -39,13 +67,27 @@ export interface LastMessage {
 	hasAttachments: boolean;
 	senderId: string;
 	status: MessageStatus;
+	type?: 'text' | 'system';
+	deleted?: boolean;
+	editedAt?: string | null;
+	encrypted?: boolean;
+	encryptionIv?: string;
+	senderPublicKey?: string;
 	createdAt: string;
 }
 
 export interface ChatSummary {
 	_id: string;
+	isGroup?: boolean;
+	name?: string;
+	avatarUrl?: string;
+	admins?: string[];
+	participants?: Partner[];
 	partner: Partner | null;
 	lastActivityAt: string;
 	lastMessage?: LastMessage | null;
 	unreadCount?: number;
+	pinnedAt?: string | null;
+	muted?: boolean;
+	archived?: boolean;
 }

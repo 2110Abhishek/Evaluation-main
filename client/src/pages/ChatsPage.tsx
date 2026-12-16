@@ -5,7 +5,10 @@ import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import ChatList from '~/components/ChatList';
 import { ConversationView } from '~/components/ConversationView';
+import { NewGroupDialog } from '~/components/GroupDialogs';
+import { StarredMessagesDialog } from '~/components/MessageDialogs';
 import { NewChatDialog } from '~/components/NewChatDialog';
+import { ProfileDialog } from '~/components/ProfileDialog';
 import { useSocketEvent } from '~/context/SocketContext';
 import { useChatInbox } from '~/hooks/useChatInbox';
 import { api } from '~/lib/api';
@@ -13,14 +16,16 @@ import type { ChatSummary } from '~/types';
 
 const TYPING_TIMEOUT_MS = 6000;
 
-/** The whole app after login: the chat list on the left, the open chat on the right (one at a time on a phone) */
+/** The whole app after login: chat list on the left, open chat on the right */
 export const ChatsPage = () => {
 	const { chatId } = useParams();
 	const { chats, loading } = useChatInbox(chatId);
 	const [showNewChat, setShowNewChat] = useState(false);
+	const [showNewGroup, setShowNewGroup] = useState(false);
+	const [showProfile, setShowProfile] = useState(false);
+	const [showStarred, setShowStarred] = useState(false);
 	const [typing, setTyping] = useState<Record<string, boolean>>({});
 
-	// "typing…" in the chat list, for every chat (the open chat shows its own in the header)
 	useSocketEvent<{ chatId: string }>('typing', ({ chatId: id }) => {
 		setTyping((prev) => ({ ...prev, [id]: true }));
 		setTimeout(() => setTyping((prev) => ({ ...prev, [id]: false })), TYPING_TIMEOUT_MS);
@@ -29,7 +34,6 @@ export const ChatsPage = () => {
 	useSocketEvent<{ chat: string }>('newMessageReceived', ({ chat: id }) => setTyping((prev) => ({ ...prev, [id]: false })));
 
 	const fromList = chats.find((c) => c._id === chatId);
-	// a link to a chat that is not in the list (yet): ask the server
 	const { data: fetched, isLoading: fetching, isError } = useQuery({
 		queryKey: ['chat', chatId],
 		queryFn: async () => (await api.get(`/chats/${chatId}`)).data.chat as ChatSummary,
@@ -38,15 +42,25 @@ export const ChatsPage = () => {
 	});
 	const chat = fromList || fetched;
 
+	// C3: Unread count in browser tab title (excluding muted chats)
+	const totalUnread = chats.reduce((sum, c) => sum + (c.muted ? 0 : c.unreadCount || 0), 0);
 	useEffect(() => {
-		document.title = chat?.partner?.name ? `${chat.partner.name} · Vedaz Chat` : 'Vedaz Chat';
-	}, [chat?.partner?.name]);
+		const chatTitle = chat ? (chat.isGroup ? chat.name : chat.partner?.name) : '';
+		const base = chatTitle ? `${chatTitle} · Vedaz Chat` : 'Vedaz Chat';
+		document.title = totalUnread > 0 ? `(${totalUnread}) ${base}` : base;
+	}, [chat, totalUnread]);
 
 	return (
 		<div className='flex h-[100dvh] w-full overflow-hidden bg-white'>
-			<>
-				<ChatList chats={chats} loading={loading} typing={typing} onNewChat={() => setShowNewChat(true)} />
-			</>
+			<ChatList
+				chats={chats}
+				loading={loading}
+				typing={typing}
+				onNewChat={() => setShowNewChat(true)}
+				onNewGroup={() => setShowNewGroup(true)}
+				onOpenProfile={() => setShowProfile(true)}
+				onOpenStarred={() => setShowStarred(true)}
+			/>
 
 			<main className={clsx('min-h-0 min-w-0 flex-1 flex-col', chatId ? 'fixed inset-0 z-[100] flex md:static md:z-auto' : 'hidden md:flex')}>
 				{!chatId ? (
@@ -58,7 +72,7 @@ export const ChatsPage = () => {
 						<p className='mt-2 max-w-sm text-sm text-gray-500'>Pick a chat on the left to read it, or start a new one.</p>
 					</section>
 				) : chat ? (
-					<ConversationView key={chat._id} chat={chat} />
+					<ConversationView key={chat._id} chat={chat} allChats={chats} />
 				) : loading || fetching ? (
 					<div className='flex h-full items-center justify-center bg-[#F7F3FA]'>
 						<Loader2 className='animate-spin text-purple-500' />
@@ -69,6 +83,9 @@ export const ChatsPage = () => {
 			</main>
 
 			{showNewChat && <NewChatDialog onClose={() => setShowNewChat(false)} />}
+			{showNewGroup && <NewGroupDialog onClose={() => setShowNewGroup(false)} />}
+			{showProfile && <ProfileDialog onClose={() => setShowProfile(false)} />}
+			{showStarred && <StarredMessagesDialog chats={chats} onClose={() => setShowStarred(false)} />}
 		</div>
 	);
 };
