@@ -11,7 +11,21 @@ const { notFound, errorHandler } = require('./middleware/errorHandler');
 const createApp = () => {
 	const app = express();
 	app.set('trust proxy', 1);
-	app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+	app.use(
+		helmet({
+			crossOriginResourcePolicy: { policy: 'cross-origin' },
+			contentSecurityPolicy: {
+				directives: {
+					defaultSrc: ["'self'"],
+					imgSrc: ["'self'", 'data:', 'blob:'],
+					mediaSrc: ["'self'", 'data:', 'blob:'],
+					connectSrc: ["'self'", 'ws:', 'wss:', 'https:'],
+					scriptSrc: ["'self'"],
+					styleSrc: ["'self'", "'unsafe-inline'"],
+				},
+			},
+		})
+	);
 	app.use(cors({ origin: env.clientOrigins, credentials: true }));
 	app.use(express.json({ limit: '100kb' }));
 	// Uploaded files: never let a browser guess a type and run it
